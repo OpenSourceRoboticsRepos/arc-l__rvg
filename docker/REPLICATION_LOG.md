@@ -85,6 +85,7 @@ RVG Path Length:   109.441
 
 ## How to reproduce
 ```
+git clone --recurse-submodules -b osrr-replication https://github.com/OpenSourceRoboticsRepos/arc-l__rvg.git
 cd arc-l__rvg
 docker build --progress=plain -t osrr/arc-l__rvg:demo .
 docker run --rm --name osrr_rvg -v $PWD/out:/out osrr/arc-l__rvg:demo
