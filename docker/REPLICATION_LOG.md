@@ -10,17 +10,17 @@ ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/demo_python.py
 base_image: ubuntu:22.04
-gpu_required: no
+gpu_required: "no"
 data: bundled (Configs/*.xml environments)
 demo: C++ mainRVGConfigRun on EasyDemo/HardDemo/env3 (res 36, 3 threads) + solution drawing; Python bindings on README example and pacman.xml (forward + reverse multi-query)
 run_command: docker build --progress=plain -t osrr/arc-l__rvg:demo . && docker run --rm --name osrr_rvg -v $PWD/out:/out osrr/arc-l__rvg:demo
 result: partial
-result_detail: RVG paths found: EasyDemo 37.424 (build 0.25 s), HardDemo 36.254 (build 4.0 s), env3 109.441; Python README example 10.168, pacman 15.172 fwd = 15.172 reverse query; drawn PNG/GIF correct; [demo] RESULT: PASS
+result_detail: "RVG paths found: EasyDemo 37.424 (build 0.25 s), HardDemo 36.254 (build 4.0 s), env3 109.441; Python README example 10.168, pacman 15.172 fwd = 15.172 reverse query; drawn PNG/GIF correct; [demo] RESULT: PASS"
 fixes: empty git submodules fetched at pinned commits (CGAL 9911b4e, pybind11 b70b8eb) by shallow fetch-by-sha; Python module built with cmake -DPYTHON_BINDINGS=ON instead of pip install . to cap -j24 at -j3; MPLBACKEND=Agg for headless matplotlib drawing
 image_size: 1.79 GB
 build_minutes: 12
 work_minutes: 25
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
